@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getRoleLabel } from "../utils/roleLabels";
+import { useLanguage } from "../context/LanguageContext";
 
 const HUB_NAV_ITEMS = [
   { key: "tools", title: { en: "Tools", fr: "Outils" }, getTo: ({ toolsHref }) => toolsHref },
@@ -13,31 +14,14 @@ const HUB_NAV_ITEMS = [
   { key: "open-eco-innovation", title: { en: "Open Eco-innovation", fr: "Éco-innovation ouverte" }, getTo: () => "/hub/open-eco-innovation" },
 ];
 
-const getInitialLanguage = () => {
-  try {
-    return window.localStorage.getItem("greenImpactLanguage") === "fr" ? "fr" : "en";
-  } catch {
-    return "en";
-  }
-};
-
 export default function Home() {
   const statsRef = useRef(null);
   const hubRef = useRef(null);
   const { firebaseUser, profile, logout } = useAuth();
   const [showHubToolsPopup, setShowHubToolsPopup] = useState(false);
-  const [language, setLanguage] = useState(getInitialLanguage);
+  const { language, setLanguage } = useLanguage();
   const text = (english, french) => language === "fr" ? french : english;
   const dashboardLabel = getRoleLabel(profile?.role, "Dashboard");
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    try {
-      window.localStorage.setItem("greenImpactLanguage", language);
-    } catch {
-      // Keep the language switch functional when storage is unavailable.
-    }
-  }, [language]);
 
   useEffect(() => {
     const handleScroll = () => {

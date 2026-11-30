@@ -1,4 +1,4 @@
-import { getToolSections } from "./toolSections";
+import { getToolSections } from "./toolSections.js";
 
 const GBM_KEY = "green-business-model";
 

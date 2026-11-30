@@ -1,3 +1,4 @@
+import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import { Link } from "react-router-dom";
@@ -118,6 +119,7 @@ function getLatestProject(projects = []) {
 }
 
 export default function ToolsPage() {
+  const { t } = useLanguage();
   const { token, profile, firebaseUser } = useAuth();
   const [projects, setProjects] = useState([]);
   const [groups, setGroups] = useState([]);
@@ -503,58 +505,58 @@ export default function ToolsPage() {
     return (
       <div className="content-stack">
         <section className="card page-hero mentor-tools-hero">
-          <div className="hero-kicker">Mentor workspace</div>
-          <h2>Mentor</h2>
-          <p>Track real project activity, verify answers, upload private screen records to groups, and request deletions for admin approval.</p>
+          <div className="hero-kicker">{t("Mentor workspace")}</div>
+          <h2>{t("Mentor")}</h2>
+          <p>{t("Track real project activity, verify answers, upload private screen records to groups, and request deletions for admin approval.")}</p>
           {error ? <p className="error">{error}</p> : null}
           {mentorMessage ? <p className="info">{mentorMessage}</p> : null}
         </section>
 
         <section className="mentor-tools-stats">
           <article className="card mentor-stat-card">
-            <span>Related entrepreneurs</span>
+            <span>{t("Related entrepreneurs")}</span>
             <strong>{mentorStats?.entrepreneurCount || 0}</strong>
-            <p>Entrepreneurs linked through projects or groups.</p>
+            <p>{t("Entrepreneurs linked through projects or groups.")}</p>
           </article>
           <article className="card mentor-stat-card">
-            <span>Active groups</span>
+            <span>{t("Active groups")}</span>
             <strong>{mentorStats?.groupCount || 0}</strong>
-            <p>Groups currently managed in your workspace.</p>
+            <p>{t("Groups currently managed in your workspace.")}</p>
           </article>
           <article className="card mentor-stat-card">
-            <span>Average mentor review</span>
-            <strong>{mentorStats?.averageProgress || 0}%</strong>
-            <p>Average Yes/No review completion across related entrepreneurs.</p>
+            <span>{t("Average mentor review")}</span>
+            <strong>{mentorStats?.averageProgress || 0}{t("%")}</strong>
+            <p>{t("Average Yes/No review completion across related entrepreneurs.")}</p>
           </article>
           <article className="card mentor-stat-card">
-            <span>Need corrections</span>
+            <span>{t("Need corrections")}</span>
             <strong>{mentorStats?.needsCorrectionsCount || 0}</strong>
-            <p>Projects waiting for entrepreneur updates.</p>
+            <p>{t("Projects waiting for entrepreneur updates.")}</p>
           </article>
         </section>
 
         <section className="card">
           <div className="mentor-section-head">
             <div>
-              <h3>Entrepreneurs table</h3>
-              <p>Name, project, etape, status, mentor review, last open, and edit options in one table.</p>
+              <h3>{t("Entrepreneurs table")}</h3>
+              <p>{t("Name, project, etape, status, mentor review, last open, and edit options in one table.")}</p>
             </div>
           </div>
 
           {mentorProjectRows.length === 0 ? (
-            <p>No related entrepreneurs yet.</p>
+            <p>{t("No related entrepreneurs yet.")}</p>
           ) : (
             <div className="table-wrap mentor-table-wrap">
               <table className="mentor-entrepreneur-table">
                 <thead>
                   <tr>
-                    <th>Name</th>
-                    <th>Project</th>
-                    <th>Etape</th>
-                    <th>Status</th>
-                    <th>Mentor review</th>
-                    <th>Last open</th>
-                    <th>Edit option</th>
+                    <th>{t("Name")}</th>
+                    <th>{t("Project")}</th>
+                    <th>{t("Etape")}</th>
+                    <th>{t("Status")}</th>
+                    <th>{t("Mentor review")}</th>
+                    <th>{t("Last open")}</th>
+                    <th>{t("Edit option")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -579,11 +581,11 @@ export default function ToolsPage() {
                           </span>
                         </td>
                         <td>
-                          <strong>{row.progress.percent}%</strong>
-                          <p>{row.progress.reviewedCount}/{row.progress.totalCount} answers checked</p>
+                          <strong>{row.progress.percent}{t("%")}</strong>
+                          <p>{row.progress.reviewedCount}{t("/")}{row.progress.totalCount}{" "}{t("answers checked")}</p>
                           {correctionStatus ? (
                             <span className={`correction-badge correction-badge-${correctionStatus}`}>
-                              {getCorrectionLabel(row.review)}
+                              {t(getCorrectionLabel(row.review))}
                             </span>
                           ) : null}
                         </td>
@@ -597,9 +599,7 @@ export default function ToolsPage() {
                                 setSelectedEntrepreneurId(row.entrepreneur.id);
                                 setSelectedProjectId(row.project?.id || "");
                               }}
-                            >
-                              Edit
-                            </button>
+                            >{t("Edit")}</button>
                             {latestRequest ? (
                               <span className={`status-pill status-pill-${latestRequest.status}`}>
                                 {latestRequest.status}
@@ -620,19 +620,18 @@ export default function ToolsPage() {
           <section className="card mentor-editor-card">
             <div className="mentor-card-head">
               <div>
-                <h3>Edit entrepreneur</h3>
-                <p>{selectedEntrepreneur.name} - {selectedEntrepreneur.email || selectedEntrepreneur.id}</p>
+                <h3>{t("Edit entrepreneur")}</h3>
+                <p>{selectedEntrepreneur.name}{" "}{t("-")}{" "}{selectedEntrepreneur.email || selectedEntrepreneur.id}</p>
               </div>
               {selectedDeletionRequest ? (
-                <span className={`status-pill status-pill-${selectedDeletionRequest.status}`}>
-                  Delete request: {selectedDeletionRequest.status}
+                <span className={`status-pill status-pill-${selectedDeletionRequest.status}`}>{t("Delete request:")}{" "}{selectedDeletionRequest.status}
                 </span>
               ) : null}
             </div>
 
             {selectedEntrepreneur.projects.length > 1 ? (
               <div className="form-stack">
-                <label htmlFor="mentor-project-select"><strong>Select project</strong></label>
+                <label htmlFor="mentor-project-select"><strong>{t("Select project")}</strong></label>
                 <select
                   id="mentor-project-select"
                   value={selectedProjectId}
@@ -651,21 +650,21 @@ export default function ToolsPage() {
               <>
                 <div className="mentor-meta-grid">
                   <div>
-                    <span>Project</span>
+                    <span>{t("Project")}</span>
                     <strong>{selectedProject.title}</strong>
                   </div>
                   <div>
-                    <span>Tool</span>
+                    <span>{t("Tool")}</span>
                     <strong>{selectedProjectTool?.title || "No linked tool"}</strong>
                   </div>
                   <div>
-                    <span>Status</span>
+                    <span>{t("Status")}</span>
                     <strong>{formatProjectStatus(selectedProject.status)}</strong>
                   </div>
                   <div>
-                    <span>Mentor review</span>
-                    <strong>{selectedProjectProgress?.percent || 0}%</strong>
-                    <small>{selectedProjectProgress?.reviewedCount || 0}/{selectedProjectProgress?.totalCount || 0} answers checked</small>
+                    <span>{t("Mentor review")}</span>
+                    <strong>{selectedProjectProgress?.percent || 0}{t("%")}</strong>
+                    <small>{selectedProjectProgress?.reviewedCount || 0}{t("/")}{selectedProjectProgress?.totalCount || 0}{" "}{t("answers checked")}</small>
                   </div>
                 </div>
 
@@ -673,56 +672,53 @@ export default function ToolsPage() {
                   <article className="mentor-editor-panel">
                     <div className="mentor-card-head">
                       <div>
-                        <h3>Verify answers</h3>
-                        <p>Open the tool, see the entrepreneur answers, and mark every answer Yes or No.</p>
+                        <h3>{t("Verify answers")}</h3>
+                        <p>{t("Open the tool, see the entrepreneur answers, and mark every answer Yes or No.")}</p>
                       </div>
                       {getCorrectionStatus(selectedProjectReview) ? (
                         <span className={`correction-badge correction-badge-${getCorrectionStatus(selectedProjectReview)}`}>
-                          {getCorrectionLabel(selectedProjectReview)}
+                          {t(getCorrectionLabel(selectedProjectReview))}
                         </span>
                       ) : null}
                     </div>
 
                     {selectedProjectTool ? (
                       <>
-                        <Link className="btn primary" to={`/app/tools/${selectedProjectTool.key}?projectId=${selectedProject.id}`}>
-                          Open and correct
-                        </Link>
-                        <p className="mentor-empty-note">You will see the entrepreneur answers and mark each answer Yes or No inside the tool page.</p>
+                        <Link className="btn primary" to={`/app/tools/${selectedProjectTool.key}?projectId=${selectedProject.id}`}>{t("Open and correct")}</Link>
+                        <p className="mentor-empty-note">{t("You will see the entrepreneur answers and mark each answer Yes or No inside the tool page.")}</p>
                       </>
                     ) : (
-                      <p className="mentor-empty-note">This project is not linked to a tool review page yet.</p>
+                      <p className="mentor-empty-note">{t("This project is not linked to a tool review page yet.")}</p>
                     )}
                   </article>
                 </div>
               </>
             ) : (
-              <p className="mentor-empty-note">This entrepreneur does not have a project yet.</p>
+              <p className="mentor-empty-note">{t("This entrepreneur does not have a project yet.")}</p>
             )}
 
             <div className="mentor-editor-grid mentor-editor-grid-single">
               <article className="mentor-editor-panel">
                 <div className="mentor-card-head">
                   <div>
-                    <h3>Delete entrepreneur</h3>
-                    <p>Write why this entrepreneur should be deleted. Admin approval is required.</p>
+                    <h3>{t("Delete entrepreneur")}</h3>
+                    <p>{t("Write why this entrepreneur should be deleted. Admin approval is required.")}</p>
                   </div>
                 </div>
 
                 <form className="form-stack" onSubmit={submitDeletionRequest}>
                   <textarea
                     rows="4"
-                    placeholder="Explain why you are requesting the deletion"
+                    placeholder={t("Explain why you are requesting the deletion")}
                     value={deletionReason}
                     onChange={(event) => setDeletionReason(event.target.value)}
                     required
                   />
-                  <button className="btn" type="submit">Send delete request</button>
+                  <button className="btn" type="submit">{t("Send delete request")}</button>
                 </form>
 
                 {selectedDeletionRequest?.reason ? (
-                  <p className="mentor-update-note">
-                    Latest request: {selectedDeletionRequest.reason}
+                  <p className="mentor-update-note">{t("Latest request:")}{" "}{selectedDeletionRequest.reason}
                   </p>
                 ) : null}
               </article>
@@ -733,8 +729,8 @@ export default function ToolsPage() {
         <section className="card mentor-editor-card">
           <div className="mentor-card-head">
             <div>
-              <h3>Private screen records by group</h3>
-              <p>Upload one lesson once and every registered entrepreneur in that group can access it.</p>
+              <h3>{t("Private screen records by group")}</h3>
+              <p>{t("Upload one lesson once and every registered entrepreneur in that group can access it.")}</p>
             </div>
           </div>
 
@@ -742,7 +738,7 @@ export default function ToolsPage() {
             <>
               {groups.length > 1 ? (
                 <div className="form-stack">
-                  <label htmlFor="mentor-group-select"><strong>Select group</strong></label>
+                  <label htmlFor="mentor-group-select"><strong>{t("Select group")}</strong></label>
                   <select
                     id="mentor-group-select"
                     value={selectedGroupId}
@@ -762,21 +758,21 @@ export default function ToolsPage() {
                   <div className="mentor-card-head">
                     <div>
                       <h3>{selectedGroup.title}</h3>
-                      <p>{selectedGroup.memberCount || 0} registered entrepreneurs</p>
+                      <p>{selectedGroup.memberCount || 0}{" "}{t("registered entrepreneurs")}</p>
                     </div>
-                    <span className="mentor-group-badge">{(selectedGroup.lessons || []).length} lessons</span>
+                    <span className="mentor-group-badge">{(selectedGroup.lessons || []).length}{" "}{t("lessons")}</span>
                   </div>
 
                   <form className="form-stack" onSubmit={uploadPrivateLesson}>
                     <input
-                      placeholder="Screen record title"
+                      placeholder={t("Screen record title")}
                       value={lessonTitle}
                       onChange={(event) => setLessonTitle(event.target.value)}
                       required
                     />
                     <textarea
                       rows="3"
-                      placeholder="What should entrepreneurs learn from this screen record?"
+                      placeholder={t("What should entrepreneurs learn from this screen record?")}
                       value={lessonDescription}
                       onChange={(event) => setLessonDescription(event.target.value)}
                     />
@@ -785,15 +781,15 @@ export default function ToolsPage() {
                       onChange={(event) => setLessonFile(event.target.files?.[0] || null)}
                       required
                     />
-                    <button className="btn primary" type="submit">Upload to group</button>
+                    <button className="btn primary" type="submit">{t("Upload to group")}</button>
                   </form>
                 </article>
 
                 <article className="mentor-editor-panel">
                   <div className="mentor-card-head">
                     <div>
-                      <h3>Registered entrepreneurs</h3>
-                      <p>These members will see the uploaded screen records.</p>
+                      <h3>{t("Registered entrepreneurs")}</h3>
+                      <p>{t("These members will see the uploaded screen records.")}</p>
                     </div>
                   </div>
                   {selectedGroup.members?.length ? (
@@ -805,7 +801,7 @@ export default function ToolsPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="mentor-empty-note">No entrepreneurs registered in this group yet.</p>
+                    <p className="mentor-empty-note">{t("No entrepreneurs registered in this group yet.")}</p>
                   )}
 
                   {(selectedGroup.lessons || []).length ? (
@@ -826,20 +822,20 @@ export default function ToolsPage() {
               </div>
             </>
           ) : (
-            <p className="mentor-empty-note">Create a group first to upload private screen records.</p>
+            <p className="mentor-empty-note">{t("Create a group first to upload private screen records.")}</p>
           )}
         </section>
 
         <section className="card">
           <div className="mentor-section-head">
             <div>
-              <h3>Group improvements</h3>
-              <p>Follow member activity and the overall progress inside each mentor group.</p>
+              <h3>{t("Group improvements")}</h3>
+              <p>{t("Follow member activity and the overall progress inside each mentor group.")}</p>
             </div>
           </div>
 
           {mentorGroupSummaries.length === 0 ? (
-            <p>No groups created yet.</p>
+            <p>{t("No groups created yet.")}</p>
           ) : (
             <div className="mentor-group-grid">
               {mentorGroupSummaries.map((group) => (
@@ -847,9 +843,9 @@ export default function ToolsPage() {
                   <div className="mentor-card-head">
                     <div>
                       <h3>{group.title}</h3>
-                      <p>Code: {group.code}</p>
+                      <p>{t("Code:")}{" "}{group.code}</p>
                     </div>
-                    <span className="mentor-group-badge">{group.avgProgress}%</span>
+                    <span className="mentor-group-badge">{group.avgProgress}{t("%")}</span>
                   </div>
 
                   <div className="progress-track" aria-hidden="true">
@@ -858,19 +854,19 @@ export default function ToolsPage() {
 
                   <div className="mentor-meta-grid">
                     <div>
-                      <span>Members</span>
+                      <span>{t("Members")}</span>
                       <strong>{group.memberCount}</strong>
                     </div>
                     <div>
-                      <span>Reviewed</span>
+                      <span>{t("Reviewed")}</span>
                       <strong>{group.activeMembers}</strong>
                     </div>
                     <div>
-                      <span>Projects</span>
+                      <span>{t("Projects")}</span>
                       <strong>{group.projectCount}</strong>
                     </div>
                     <div>
-                      <span>Lessons</span>
+                      <span>{t("Lessons")}</span>
                       <strong>{(group.lessons || []).length}</strong>
                     </div>
                   </div>
@@ -884,11 +880,10 @@ export default function ToolsPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="mentor-empty-note">No members joined this group yet.</p>
+                    <p className="mentor-empty-note">{t("No members joined this group yet.")}</p>
                   )}
 
-                  <p className="mentor-update-note">
-                    Latest activity: {formatDateLabel(group.latestActivity)}
+                  <p className="mentor-update-note">{t("Latest activity:")}{" "}{formatDateLabel(group.latestActivity)}
                   </p>
                 </article>
               ))}
@@ -904,29 +899,27 @@ export default function ToolsPage() {
       <section className="card page-hero tools-page-hero">
         <div className="tools-page-hero-head">
           <div>
-            <div className="hero-kicker">Toolkit center</div>
-            <h2>Tools</h2>
-            <p>Browse every toolkit, jump into a step quickly, and keep your current progress visible.</p>
+            <div className="hero-kicker">{t("Toolkit center")}</div>
+            <h2>{t("Tools")}</h2>
+            <p>{t("Browse every toolkit, jump into a step quickly, and keep your current progress visible.")}</p>
           </div>
-          <Link className="btn primary" to={activeToolEntry ? `/app/tools/${activeToolEntry.tool.key}` : "/app/tools"}>
-            Continue current tool
-          </Link>
+          <Link className="btn primary" to={activeToolEntry ? `/app/tools/${activeToolEntry.tool.key}` : "/app/tools"}>{t("Continue current tool")}</Link>
         </div>
         <div className="tools-page-stats">
           <article className="tools-page-stat">
-            <span>Available tools</span>
+            <span>{t("Available tools")}</span>
             <strong>{toolStats.total}</strong>
           </article>
           <article className="tools-page-stat">
-            <span>Reviewed</span>
+            <span>{t("Reviewed")}</span>
             <strong>{toolStats.started}</strong>
           </article>
           <article className="tools-page-stat">
-            <span>Fully checked</span>
+            <span>{t("Fully checked")}</span>
             <strong>{toolStats.completed}</strong>
           </article>
           <article className="tools-page-stat">
-            <span>Total answers</span>
+            <span>{t("Total answers")}</span>
             <strong>{toolStats.totalAnswers}</strong>
           </article>
         </div>
@@ -937,8 +930,8 @@ export default function ToolsPage() {
         <section className="card">
           <div className="mentor-section-head">
             <div>
-              <h3>Mentor uploads</h3>
-              <p>Documents and videos shared by your mentor groups.</p>
+              <h3>{t("Mentor uploads")}</h3>
+              <p>{t("Documents and videos shared by your mentor groups.")}</p>
             </div>
           </div>
           <div className="grid-2">
@@ -949,7 +942,7 @@ export default function ToolsPage() {
               return (
                 <article key={group.id} className="tile">
                   <h3>{group.title}</h3>
-                  {lessons.length === 0 ? <p>No uploads yet.</p> : null}
+                  {lessons.length === 0 ? <p>{t("No uploads yet.")}</p> : null}
                   {lessons.map((lesson, index) => (
                     <div key={`${group.id}-upload-${index}`} className="module">
                       <p><strong>{lesson.title}</strong></p>
@@ -957,11 +950,11 @@ export default function ToolsPage() {
                       {lesson.videoUrl ? (
                         <>
                           <video className="mentor-private-video" controls src={resolveMediaUrl(lesson.videoUrl)}></video>
-                          <a href={resolveMediaUrl(lesson.videoUrl)} target="_blank" rel="noreferrer">Open video</a>
+                          <a href={resolveMediaUrl(lesson.videoUrl)} target="_blank" rel="noreferrer">{t("Open video")}</a>
                         </>
                       ) : null}
                       {lesson.documentUrl ? (
-                        <a href={resolveMediaUrl(lesson.documentUrl)} target="_blank" rel="noreferrer">Open document</a>
+                        <a href={resolveMediaUrl(lesson.documentUrl)} target="_blank" rel="noreferrer">{t("Open document")}</a>
                       ) : null}
                     </div>
                   ))}
@@ -976,8 +969,8 @@ export default function ToolsPage() {
         <section className="tools-browser-shell tools-browser-shell-refined">
           <aside className="card tools-browser-sidebar">
             <div className="tools-browser-sidebar-head">
-              <h3>Tools list</h3>
-              <p>Switch toolkits from here, then use the workspace panel to jump to a step.</p>
+              <h3>{t("Tools list")}</h3>
+              <p>{t("Switch toolkits from here, then use the workspace panel to jump to a step.")}</p>
             </div>
 
             <div className="tools-browser-rail">
@@ -989,13 +982,13 @@ export default function ToolsPage() {
                   onClick={() => setActiveToolKey(tool.key)}
                 >
                   <div className="tool-rail-copy">
-                    <strong>{tool.title}</strong>
+                    <strong>{t(tool.title)}</strong>
                     <span>{progress.status}</span>
                   </div>
                   <span className="tool-rail-percent">{getVisibleProgressLabel(progress)}</span>
                   {progress.hasMentorCorrection ? (
                     <span className={`correction-badge correction-badge-${getCorrectionStatus(progress.mentorReview)}`}>
-                      {getCorrectionLabel(progress.mentorReview)}
+                      {t(getCorrectionLabel(progress.mentorReview))}
                     </span>
                   ) : null}
                 </button>
@@ -1007,13 +1000,11 @@ export default function ToolsPage() {
             <div className="card tools-browser-spotlight">
               <div className="tools-browser-main-head">
                 <div>
-                  <span className="tools-browser-eyebrow">Active toolkit</span>
-                  <h3>{activeToolEntry.tool.title}</h3>
-                  <p>{activeToolEntry.tool.description}</p>
+                  <span className="tools-browser-eyebrow">{t("Active toolkit")}</span>
+                  <h3>{t(activeToolEntry.tool.title)}</h3>
+                  <p>{t(activeToolEntry.tool.description)}</p>
                 </div>
-                <Link className="btn primary" to={`/app/tools/${activeToolEntry.tool.key}`}>
-                  Open tool
-                </Link>
+                <Link className="btn primary" to={`/app/tools/${activeToolEntry.tool.key}`}>{t("Open tool")}</Link>
               </div>
 
               <div className="tool-browser-main-meta">
@@ -1024,18 +1015,15 @@ export default function ToolsPage() {
                 </span>
                 {activeToolEntry.progress.hasMentorCorrection ? (
                   <span className={`correction-badge correction-badge-${getCorrectionStatus(activeToolEntry.progress.mentorReview)}`}>
-                    {getCorrectionLabel(activeToolEntry.progress.mentorReview)}
+                    {t(getCorrectionLabel(activeToolEntry.progress.mentorReview))}
                   </span>
                 ) : null}
                 <span className="tool-browser-status">
-                  {activeToolEntry.progress.reviewedCount}/{activeToolEntry.progress.totalCount} answers checked
-                </span>
+                  {activeToolEntry.progress.reviewedCount}{t("/")}{activeToolEntry.progress.totalCount}{" "}{t("answers checked")}</span>
                 <span className="tool-browser-status">
-                  {activeToolEntry.progress.answeredCount}/{activeToolEntry.progress.totalCount} answers filled
-                </span>
+                  {activeToolEntry.progress.answeredCount}{t("/")}{activeToolEntry.progress.totalCount}{" "}{t("answers filled")}</span>
                 <span className="tool-browser-status">
-                  {activeToolEntry.steps.length} workflow steps
-                </span>
+                  {activeToolEntry.steps.length}{" "}{t("workflow steps")}</span>
               </div>
 
               <div className="progress-track" aria-hidden="true">
@@ -1048,8 +1036,8 @@ export default function ToolsPage() {
 
             <div className="card tools-browser-quick-jump">
               <div>
-                <h3>Quick jump</h3>
-                <p>Open a specific page inside the current toolkit.</p>
+                <h3>{t("Quick jump")}</h3>
+                <p>{t("Open a specific page inside the current toolkit.")}</p>
               </div>
               <div className="tools-browser-chip-row">
                 {activeToolEntry.steps.map((step) => (
@@ -1058,8 +1046,8 @@ export default function ToolsPage() {
                     className="tools-browser-chip"
                     to={`/app/tools/${activeToolEntry.tool.key}?section=${step.items[0]?.sectionIndex || 0}`}
                   >
-                    <span className="tools-browser-chip-count">{step.label}</span>
-                    <strong className="tools-browser-chip-title">{step.title}</strong>
+                    <span className="tools-browser-chip-count">{t(step.label)}</span>
+                    <strong className="tools-browser-chip-title">{t(step.title)}</strong>
                   </Link>
                 ))}
               </div>
@@ -1070,10 +1058,10 @@ export default function ToolsPage() {
                 <article key={step.id} className="tool-browser-step-card tool-browser-step-card-refined">
                   <div className="tool-browser-step-card-head">
                     <div>
-                      <span className="tools-browser-step-number">{step.label}</span>
-                      <strong>{step.title}</strong>
+                      <span className="tools-browser-step-number">{t(step.label)}</span>
+                      <strong>{t(step.title)}</strong>
                     </div>
-                    <span className="tool-browser-step-meta">{step.items.length} pages</span>
+                    <span className="tool-browser-step-meta">{step.items.length}{" "}{t("pages")}</span>
                   </div>
 
                   <p className="tools-browser-step-copy">
@@ -1085,9 +1073,7 @@ export default function ToolsPage() {
                   <Link
                     className="tools-browser-step-cta"
                     to={`/app/tools/${activeToolEntry.tool.key}?section=${step.items[0]?.sectionIndex || 0}`}
-                  >
-                    Open first page
-                  </Link>
+                  >{t("Open first page")}</Link>
 
                   <div className="tool-browser-page-list">
                     {step.items.map((item) => (
@@ -1096,7 +1082,7 @@ export default function ToolsPage() {
                         className="tool-browser-page-link"
                         to={`/app/tools/${activeToolEntry.tool.key}?section=${item.sectionIndex}`}
                       >
-                        {item.title}
+                        {t(item.title)}
                       </Link>
                     ))}
                   </div>
